@@ -53,8 +53,6 @@ dependencies {
   androidTestImplementation(libs.androidx.junit)
   debugImplementation(libs.androidx.compose.ui.test.manifest)
   debugImplementation(libs.androidx.compose.ui.tooling)
-// Retrofit
-  implementation("com.squareup.retrofit2:retrofit:2.9.0")
-// Retrofit with Scalar Converter
-  implementation("com.squareup.retrofit2:converter-scalars:2.9.0")
+  implementation("aws.sdk.kotlin:s3:1.4.0")
+  implementation("com.google.code.gson:gson:2.11.0")
 }

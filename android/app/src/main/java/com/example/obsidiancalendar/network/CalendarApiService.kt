@@ -1,25 +1,13 @@
 package com.example.obsidiancalendar.network
 
-import retrofit2.Retrofit
-import retrofit2.converter.scalars.ScalarsConverterFactory
-import retrofit2.http.GET
-
-private const val BASE_URL =
-  "https://android-kotlin-fun-mars-server.appspot.com"
-
-private val retrofit = Retrofit.Builder()
-  .addConverterFactory(ScalarsConverterFactory.create())
-  .baseUrl(BASE_URL)
-  .build()
-
-interface CalendarApiService {
-  @GET("photos")
-  suspend fun getPhotos() : String
-}
-
-object  CalendarApi {
-  val retrofitService: CalendarApiService by lazy {
-    retrofit.create(CalendarApiService::class.java)
-  }
-}
-
+import aws.sdk.kotlin.runtime.auth.credentials.StaticCredentialsProvider
+import aws.sdk.kotlin.services.s3.S3Client
+import aws.sdk.kotlin.services.s3.model.GetObjectRequest
+import aws.sdk.kotlin.services.s3.model.ListObjectsV2Request
+import aws.sdk.kotlin.services.s3.model.PutObjectRequest
+import aws.smithy.kotlin.runtime.content.ByteStream
+import aws.smithy.kotlin.runtime.content.decodeToString
+import aws.smithy.kotlin.runtime.net.url.Url
+import com.google.gson.Gson
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
